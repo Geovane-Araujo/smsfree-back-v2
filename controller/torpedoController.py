@@ -110,21 +110,20 @@ def checkShipping(id):
         allobjects = []
         for ob in rs:
             dest = mensagens
-            dest['id'] = rs[0],
-            dest['mensagem'] = rs[1],
+            dest['id'] = ob[0],
+            dest['mensagem'] = ob[1],
             dest['destinatarios'] = destinatarios(ob[0],connect)
             allobjects.append(dest)
 
         sql = f"update torpedos set status = 1 where status = 0 and dataagendamento < now() and idusuario = {id}"
         cursor.execute(sql)
-        cursor.commit()
+        connect.commit()
 
         retorno = {
-            "ret": "unsuccess",
+            "ret": "success",
             "motivo": json.dumps(allobjects),
             "obj": ""
         }
-
 
     except mysql.connector.Error as err:
         retorno = {
@@ -139,7 +138,7 @@ def checkShipping(id):
 def destinatarios(id, connect):
 
     dest = {
-        "fone"
+        "fone": ''
     }
 
     sql = f"select fone from destinatarios where idmensagem = {id}"
@@ -151,6 +150,7 @@ def destinatarios(id, connect):
         dt = dest
         dt['fone'] = r[0]
         destinatarios.append(dt)
+
     cursor.close()
     return destinatarios
 

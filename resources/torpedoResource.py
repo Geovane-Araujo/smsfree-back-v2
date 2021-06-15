@@ -21,7 +21,7 @@ def save():
         retorno = torpedoController.save(obj, user)
     return json.dumps(retorno)
 
-@torpedoResource.route('/api/v2/getall', methods=['GET'])
+@torpedoResource.route('/api/v2/getsmss', methods=['GET'])
 def getall():
     retorno = ''
     obj = request.get_json()
