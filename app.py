@@ -1,7 +1,9 @@
 from flask import Flask
 from resources.usersResource import userResource
 from resources.torpedoResource import torpedoResource
+from flask_cors import CORS
 app = Flask(__name__)
+CORS(app)
 
 
 
