@@ -98,11 +98,14 @@ def authLogin(obj):
             user.login = rs[2]
             user.senha = rs[3]
             user.token = rs[4]
-
+            obj = {
+                "token": user.token,
+                "nome": user.nome
+            }
             retorno = {
                 "ret": "success",
                 "motivo": "OK",
-                "obj": json.dumps(user.__dict__)
+                "obj": obj
             }
 
         cursor.close()

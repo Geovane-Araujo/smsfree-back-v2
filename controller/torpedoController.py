@@ -62,23 +62,23 @@ def getSms(id):
         rs = cursor.fetchall()
         mensagens = {
             "id": '',
-            "fone": '',
+            "mensagem": '',
             "dataagendamento": '',
             "status": ''
         }
         allobjects = []
         for ob in rs:
             dest = mensagens
-            dest['id'] = rs[0],
-            dest['fone'] = rs[1],
-            dest['dataagendamento'] = rs[2]
-            dest['status'] = rs[3]
+            dest['id'] = ob[0],
+            dest['mensagem'] = ob[1],
+            dest['dataagendamento'] = ob[2]
+            dest['status'] = ob[3]
             allobjects.append(dest)
 
         retorno = {
-            "ret": "unsuccess",
-            "motivo": json.dumps(allobjects),
-            "obj": ""
+            "ret": "success",
+            "motivo": "Ok",
+            "obj": allobjects
         }
 
 
