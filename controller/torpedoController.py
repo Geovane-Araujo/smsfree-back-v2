@@ -2,6 +2,7 @@ import mysql
 from flask import json
 
 from functions import security
+from model.mensagens import Mensagens
 from smsConnection import smsconnection
 
 
@@ -60,20 +61,21 @@ def getSms(id):
         cursor = connect.cursor()
         cursor.execute(sql)
         rs = cursor.fetchall()
-        mensagens = {
-            "id": '',
-            "mensagem": '',
-            "dataagendamento": '',
-            "status": ''
-        }
+
         allobjects = []
-        for ob in rs:
-            dest = mensagens
-            dest['id'] = ob[0],
-            dest['mensagem'] = ob[1],
-            dest['dataagendamento'] = ob[2]
-            dest['status'] = ob[3]
-            allobjects.append(dest)
+        for ab in rs:
+            mensagens = {
+                "id": "",
+                "mensagem": "",
+                "quantidade": "",
+                "status": ""
+            }
+            mensagens["id"] = ab[0]
+            mensagens["mensagem"] = ab[1]
+            mensagens["dataagendamento"] = ab[2]
+            mensagens["quantidade"] = ab[3]
+            mensagens["status"] = ab[4]
+            allobjects.append(mensagens)
 
         retorno = {
             "ret": "success",
@@ -102,18 +104,18 @@ def checkShipping(id):
         cursor = connect.cursor()
         cursor.execute(sql)
         rs = cursor.fetchall()
-        mensagens = {
-            "id": '',
-            "mensagem": '',
-        }
 
         allobjects = []
         for ob in rs:
-            dest = mensagens
-            dest['id'] = ob[0],
-            dest['mensagem'] = ob[1],
-            dest['destinatarios'] = destinatarios(ob[0],connect)
-            allobjects.append(dest)
+            mensagens = {
+                "id": "",
+                "mensagem": "",
+                "destinatarios": ""
+            }
+            mensagens["id"] = ob[0]
+            mensagens["mensagem"] = ob[1]
+            mensagens["destinatarios"] = destinatarios(ob[0],connect)
+            allobjects.append(mensagens)
 
         sql = f"update torpedos set status = 1 where status = 0 and dataagendamento < now() and idusuario = {id}"
         cursor.execute(sql)
@@ -121,8 +123,8 @@ def checkShipping(id):
 
         retorno = {
             "ret": "success",
-            "motivo": json.dumps(allobjects),
-            "obj": ""
+            "motivo": "OK",
+            "obj": allobjects
         }
 
     except mysql.connector.Error as err:
@@ -137,9 +139,7 @@ def checkShipping(id):
     return retorno
 def destinatarios(id, connect):
 
-    dest = {
-        "fone": ''
-    }
+
 
     sql = f"select fone from destinatarios where idmensagem = {id}"
     cursor = connect.cursor()
@@ -147,9 +147,11 @@ def destinatarios(id, connect):
     rs = cursor.fetchall()
     destinatarios = []
     for r in rs:
-        dt = dest
-        dt['fone'] = r[0]
-        destinatarios.append(dt)
+        fones = {
+            "fone": ""
+        }
+        fones["fone"] = r[0]
+        destinatarios.append(fones)
 
     cursor.close()
     return destinatarios
