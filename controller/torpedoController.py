@@ -1,8 +1,4 @@
 import mysql
-from flask import json
-
-from functions import security
-from model.mensagens import Mensagens
 from smsConnection import smsconnection
 
 
