@@ -152,3 +152,34 @@ def destinatarios(id, connect):
     cursor.close()
     return destinatarios
 
+def delete(obj):
+
+    retorno = ''
+    try:
+        connect = smsconnection.new_connection()
+
+        ids = ''
+        for ob in obj:
+           ids += str(ob["id"]) + ','
+
+        sql = f"delete from torpedos where id in({ids[:-1]})"
+
+        cursor = connect.cursor()
+        cursor.execute(sql)
+        connect.commit()
+
+        connect.close()
+        retorno = {
+            'ret': 'success',
+            'motivo': 'OK',
+            'obj': 'Smss Excluidos'
+        }
+    except mysql.connector.Error as err:
+        retorno = {
+            "ret": "unsuccess",
+            "motivo": err.msg,
+            "obj": ""
+        }
+    finally:
+        connect.close()
+    return retorno

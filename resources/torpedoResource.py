@@ -36,6 +36,21 @@ def getall():
         retorno = torpedoController.getSms(user.id)
     return json.dumps(retorno)
 
+@torpedoResource.route('/v2/delete', methods=['POST'])
+def delete():
+    retorno = ''
+    obj = request.get_json()
+    token = request.headers.get('Authorization')
+    user = usersController.decode(token)
+    if (user == 0):
+        retorno = {
+            "ret": "unsuccess",
+            "motivo": 'token inválido',
+        }
+    else:
+        retorno = torpedoController.delete(obj)
+    return json.dumps(retorno)
+
 @torpedoResource.route('/v2/checkshipping', methods=['GET'])
 def checkshipping():
     retorno = ''
