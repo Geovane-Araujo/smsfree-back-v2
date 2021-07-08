@@ -116,8 +116,6 @@ def authLogin(obj):
             "motivo": err.msg,
             "obj": ""
         }
-    finally:
-        conect.close()
     return retorno
 
 def decode(token):

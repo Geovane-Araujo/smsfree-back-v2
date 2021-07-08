@@ -8,7 +8,7 @@ def new_connection():
     )
     return db
 
-def new_connection(db):
+def new_connections(db):
     db = mysql.connector.connect(
         host="localhost",
         user="adonais1_admin",
