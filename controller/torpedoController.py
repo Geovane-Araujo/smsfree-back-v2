@@ -94,10 +94,12 @@ def getSms(id):
 def checkShipping(id):
 
     try:
-        sql = f"select id, mensagem from torpedos where status = 0 and dataagendamento < now() and idusuario = {id}"
+        #sqltime = f"SET @@session.time_zone = \"-3:00\"";
+        sql = f"select id, mensagem from torpedos where status = 0 and dataagendamento < DATE_ADD(now(), INTERVAL 60 HOUR_MINUTE) and idusuario = {id}"
         connect = smsconnection.new_connection()
 
         cursor = connect.cursor()
+        #cursor.execute(sqltime)
         cursor.execute(sql)
         rs = cursor.fetchall()
 
@@ -113,7 +115,7 @@ def checkShipping(id):
             mensagens["destinatarios"] = destinatarios(ob[0],connect)
             allobjects.append(mensagens)
 
-        sql = f"update torpedos set status = 1 where status = 0 and dataagendamento < now() and idusuario = {id}"
+        sql = f"update torpedos set status = 1 where status = 0 and dataagendamento < DATE_ADD(now(), INTERVAL 60 HOUR_MINUTE) and idusuario = {id}"
         cursor.execute(sql)
         connect.commit()
 
