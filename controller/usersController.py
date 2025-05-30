@@ -5,7 +5,6 @@ import mysql
 
 from model.user import User
 from smsConnection import smsconnection
-from model import user
 from functions import security
 
 def save(obj):

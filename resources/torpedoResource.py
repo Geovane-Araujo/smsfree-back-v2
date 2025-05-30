@@ -6,7 +6,7 @@ from controller import torpedoController
 
 torpedoResource = Blueprint("torpedoResource",__name__,template_folder="resources")
 
-@torpedoResource.route('/v2/torpedos', methods=['POST'])
+@torpedoResource.route('/torpedos', methods=['POST'])
 def save():
     retorno = ''
     obj = request.get_json()
@@ -21,7 +21,7 @@ def save():
         retorno = torpedoController.save(obj, user)
     return json.dumps(retorno)
 
-@torpedoResource.route('/v2/getsmss', methods=['GET'])
+@torpedoResource.route('/getsmss', methods=['GET'])
 def getall():
     retorno = ''
     obj = request.get_json()
@@ -36,7 +36,7 @@ def getall():
         retorno = torpedoController.getSms(user.id)
     return json.dumps(retorno)
 
-@torpedoResource.route('/v2/delete', methods=['POST'])
+@torpedoResource.route('/delete', methods=['POST'])
 def delete():
     retorno = ''
     obj = request.get_json()
@@ -51,7 +51,7 @@ def delete():
         retorno = torpedoController.delete(obj)
     return json.dumps(retorno)
 
-@torpedoResource.route('/v2/checkshipping', methods=['GET'])
+@torpedoResource.route('/checkshipping', methods=['GET'])
 def checkshipping():
     retorno = ''
     obj = request.get_json()

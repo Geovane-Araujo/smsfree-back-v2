@@ -1,9 +1,11 @@
-from flask import Flask
+from flask import Flask, Blueprint
 from resources.usersResource import userResource
 from resources.torpedoResource import torpedoResource
-from resources.cnpjresources import cnpjResource, initCnpj
 from flask_cors import CORS
+
+api = Blueprint('smartenvia', __name__)
 app = Flask(__name__)
+app.register_blueprint(api, url_prefix='/smartenvia')
 CORS(app)
 
 
@@ -14,7 +16,10 @@ def hello_world():
 
 app.register_blueprint(userResource)
 app.register_blueprint(torpedoResource)
-app.register_blueprint(cnpjResource)
 
 if __name__ == '__main__':
-    app.run()
+    app.run(
+        host='0.0.0.0',
+        port=5000,
+        debug=True
+    )
